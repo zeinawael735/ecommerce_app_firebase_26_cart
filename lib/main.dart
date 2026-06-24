@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:ecommerce_app_api_26/utils/app_theme.dart';
 
 import 'features/auth/presentation/screens/signup_screen.dart';
+import 'features/home/presentation/screens/home_screen.dart';
 
 void main()async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,7 +21,7 @@ class MyApp extends StatelessWidget {
       title: 'Ecommerce App',
       debugShowCheckedModeBanner: false,
       theme: appTheme,
-      home: const LoginScreen(),
+      home: const HomeScreen(),
     );
   }
 }
