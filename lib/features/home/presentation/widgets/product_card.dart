@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class ProductCard extends StatelessWidget {
@@ -97,7 +99,38 @@ class ProductCard extends StatelessWidget {
                         color: Colors.blue,
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(Icons.add, color: Colors.white, size: 20),
+                      child:  GestureDetector(onTap: ()async{
+
+                        String? userId = FirebaseAuth.instance.currentUser?.uid;
+                        if (userId == null) {
+                          return;
+                        }
+                        var userDoc = FirebaseFirestore.instance.collection('users').doc(userId);
+                        var docSnapshot = await userDoc.get();
+
+                        List<dynamic> cart = docSnapshot.data()?['cart'] ?? [];
+
+                        int index = cart.indexWhere((item) => item['title'] == title);
+
+                        if (index != -1) {
+
+                          cart[index]['quantity'] = cart[index]['quantity'] + 1;
+                        } else {
+
+                          cart.add({
+                            'title': title,
+                            'price': price,
+                            'image': image,
+                            'quantity': 1,
+                          });
+                        }
+                        await userDoc.update({'cart': cart});
+
+
+
+
+                      },
+                          child: Icon(Icons.add, color: Colors.white, size: 20)),
                     ),
                   ],
                 ),

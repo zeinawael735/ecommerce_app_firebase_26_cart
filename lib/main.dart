@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
       title: 'Ecommerce App',
       debugShowCheckedModeBanner: false,
       theme: appTheme,
-      home: const HomeScreen(),
+      home: const LoginScreen(),
     );
   }
 }
